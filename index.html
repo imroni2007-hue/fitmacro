@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -820,4 +819,1906 @@
   .food-name { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
   .food-meta { font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; }
   .c-p { color: var(--protein); font-weight: 700; }
-  .c-f { color: var(--fat); font
+  .c-f { color: var(--fat); font-weight: 700; }
+  .c-c { color: var(--carb); font-weight: 700; }
+
+  .food-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .food-kcal { text-align: right; font-size: 14px; font-weight: 800; }
+  .food-kcal span { display: block; font-size: 10px; font-weight: 500; color: var(--text-muted); }
+
+  .plus-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+  }
+
+  /* =========================================================
+     MODALS
+     ========================================================= */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.65);
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  @media (min-width: 600px) {
+    .modal-backdrop { align-items: center; padding: 16px; }
+  }
+
+  .modal-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 24px 24px 0 0;
+    padding: 18px 16px 24px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (min-width: 600px) {
+    .modal-sheet { border-radius: 24px; padding: 22px; }
+  }
+
+  .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .modal-cat { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+  .modal-title { font-size: 18px; font-weight: 800; margin-top: 2px; }
+
+  .close-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .field { margin-bottom: 13px; }
+  .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+
+  .field-input, .field-select, .field-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-weight: 600;
+    outline: none;
+  }
+
+  .field-input, .field-select { height: 48px; padding: 0 14px; }
+  .field-textarea { min-height: 110px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 500; word-break: break-all; }
+  .field-input:focus, .field-select:focus, .field-textarea:focus { border-color: var(--accent); background: var(--surface); }
+  .gram-input { font-size: 20px; font-weight: 800; }
+
+  .quick-grams { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+  .gram-chip {
+    flex: 1 1 auto;
+    min-width: 60px;
+    min-height: 40px;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .gram-chip:active { background: var(--accent); color: #fff; }
+
+  .segment {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    background: var(--surface-alt);
+    border-radius: 14px;
+  }
+
+  .segment-btn {
+    min-height: 44px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    line-height: 1.2;
+  }
+
+  .segment-btn.active { background: var(--surface); color: var(--accent); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+
+  .meal-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+
+  .meal-pill {
+    min-height: 44px;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+    border: 1.5px solid transparent;
+  }
+
+  .meal-pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+  .mixer-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 13px;
+  }
+
+  .mixer-ml-block { margin-top: 10px; }
+
+  .preview-box {
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px;
+    margin-bottom: 14px;
+  }
+
+  .preview-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .preview-kcal { font-size: 22px; font-weight: 800; color: var(--accent); }
+
+  .preview-macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+
+  .preview-macro-card {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+
+  .preview-macro-card small { display: block; font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+  .preview-macro-card strong { font-size: 14px; font-weight: 800; }
+
+  .formula-hint { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .hidden { display: none !important; }
+
+  .backup-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--surface-alt);
+    padding: 10px 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .file-label-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translate(-50%, 24px);
+    background: var(--text);
+    color: var(--surface);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 200;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+
+  <!-- =========================================================
+       STICKY HEADER WITH BACKUP, GOALS, THEME & DATE SWITCHER
+       ========================================================= -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">FitMacro</div>
+            <div class="status-pill" id="storageStatusPill">
+              <span class="status-dot"></span>
+              <span id="storageStatusText">Автономный режим · Локально</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn accent-btn" id="openBackupBtn">💾 Бэкап</button>
+          <button type="button" class="icon-btn" id="openGoalsBtn">🎯 Цели</button>
+          <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Сменить тему">🌙</button>
+        </div>
+      </div>
+
+      <div class="date-bar">
+        <button type="button" class="nav-arrow" id="prevDayBtn" aria-label="Предыдущий день">‹</button>
+        <div class="date-center">
+          <span class="date-label" id="dateLabel">Сегодня</span>
+          <button type="button" class="today-pill" id="goTodayBtn">Сегодня</button>
+        </div>
+        <button type="button" class="nav-arrow" id="nextDayBtn" aria-label="Следующий день">›</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =========================================================
+         TOP GRID: DAILY SUMMARY + CREATINE TRACKER
+         ========================================================= -->
+    <div class="top-grid">
+
+      <!-- DAILY SUMMARY -->
+      <section class="card">
+        <div class="kcal-top">
+          <div>
+            <div class="kcal-main" id="sumKcal">0</div>
+            <div class="kcal-goal">из <span id="goalKcalText">1650</span> ккал</div>
+          </div>
+          <div class="kcal-rem">
+            <span class="kcal-rem-label" id="remLabel">Осталось</span>
+            <span class="kcal-rem-val" id="remVal">1650 ккал</span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill fill-kcal" id="kcalBar"></div>
+        </div>
+
+        <div class="macro-grid">
+          <div class="macro-box">
+            <div class="macro-head"><span>Белки</span><span class="dot dot-p"></span></div>
+            <div class="macro-val"><strong id="sumP">0</strong> <span>/ <span id="goalPText">145</span> г</span></div>
+            <div class="mini-track"><div class="progress-fill fill-p" id="pBar"></div></div>
+          </div>
+          <div class="macro-box">
+            <div class="macro-head"><span>Жиры</span><span class="dot dot-f"></span></div>
+            <div class="macro-val"><strong id="sumF">0</strong> <span>/ <span id="goalFText">50</span> г</span></div>
+            <div class="mini-track"><div class="progress-fill fill-f" id="fBar"></div></div>
+          </div>
+          <div class="macro-box">
+            <div class="macro-head"><span>Углев.</span><span class="dot dot-c"></span></div>
+            <div class="macro-val"><strong id="sumC">0</strong> <span>/ <span id="goalCText">155</span> г</span></div>
+            <div class="mini-track"><div class="progress-fill fill-c" id="cBar"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CREATINE TRACKER -->
+      <section class="card creatine-card">
+        <div>
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <h2 class="section-title">⚡ Трекер креатина</h2>
+              <div class="section-sub">Ежедневная отметка без калорий</div>
+            </div>
+          </div>
+
+          <button type="button" class="creatine-toggle-btn" id="creatineToggleBtn">
+            <span id="creatineToggleText">Принял сегодня</span>
+            <span class="creatine-check-box" id="creatineCheckBox"></span>
+          </button>
+
+          <div class="creatine-dose-row">
+            <div class="creatine-input-wrap">
+              <input type="number" inputmode="decimal" min="1" max="30" step="1" class="creatine-input" id="creatineGramsInput" value="5">
+              <span class="creatine-unit">г</span>
+            </div>
+            <div class="creatine-presets" id="creatinePresets">
+              <button type="button" class="preset-pill" data-cr="3">3 г</button>
+              <button type="button" class="preset-pill active" data-cr="5">5 г</button>
+              <button type="button" class="preset-pill" data-cr="10">10 г</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="creatine-strip" id="creatineStrip"></div>
+      </section>
+
+    </div>
+
+    <!-- =========================================================
+         PURE HTML/CSS 7-DAY WEEKLY CHART
+         ========================================================= -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">График за 7 дней</h2>
+          <div class="section-sub">Нажмите на столбик дня, чтобы открыть дневник</div>
+        </div>
+      </div>
+
+      <div class="css-chart" id="weeklyChart"></div>
+
+      <div class="week-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Средние ккал</span>
+          <span class="stat-val" id="statAvgKcal">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Средний белок</span>
+          <span class="stat-val c-p" id="statAvgP">0 г</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Дней в норме</span>
+          <span class="stat-val c-c" id="statOnTarget">0 / 7</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MAIN GRID: DIARY + PRODUCT DATABASE
+         ========================================================= -->
+    <div class="main-grid">
+
+      <!-- DIARY -->
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Дневник питания</h2>
+            <div class="section-sub" id="diaryCountLabel">0 записей</div>
+          </div>
+        </div>
+        <button type="button" class="btn-primary" id="jumpToCatalogBtn">+ Добавить еду или спортпит</button>
+        <div class="diary-groups" id="diaryGroups"></div>
+      </section>
+
+      <!-- PRODUCT DATABASE -->
+      <section class="card" id="catalogSection">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">База продуктов</h2>
+            <div class="section-sub">КБЖУ на 100 г (сырой / сухой)</div>
+          </div>
+          <button type="button" class="btn-secondary" id="openCustomFoodBtn">+ Свой продукт</button>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" class="search-input" id="searchInput" placeholder="Поиск: BIYODE, курица, рис, молоко...">
+          <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="Очистить поиск">×</button>
+        </div>
+
+        <div class="chips-row" id="categoryChips">
+          <button type="button" class="chip active" data-cat="all">Все</button>
+          <button type="button" class="chip" data-cat="sport">🥤 Спортпит и молоко</button>
+          <button type="button" class="chip" data-cat="protein">🍗 Мясо, рыба, яйца</button>
+          <button type="button" class="chip" data-cat="rice">🍚 Рис</button>
+          <button type="button" class="chip" data-cat="grains">🌾 Крупы и бобовые</button>
+          <button type="button" class="chip" data-cat="pasta">🍝 Макароны</button>
+          <button type="button" class="chip" data-cat="veg">🥦 Овощи</button>
+          <button type="button" class="chip" data-cat="fruit">🍎 Фрукты и ягоды</button>
+          <button type="button" class="chip" data-cat="greens">🌿 Зелень</button>
+          <button type="button" class="chip" data-cat="custom">⭐ Мои</button>
+        </div>
+
+        <div class="food-list" id="foodList"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: SMART CALCULATOR & LIQUID MIXER
+       ========================================================= -->
+  <div class="modal-backdrop" id="calcModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="modal-cat" id="calcCatLabel">Категория</div>
+          <h3 class="modal-title" id="calcFoodTitle">Продукт</h3>
+        </div>
+        <button type="button" class="close-btn" data-close="calcModal" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Приём пищи</label>
+        <div class="meal-pills" id="mealPills">
+          <button type="button" class="meal-pill" data-meal="breakfast">🍳 Завтрак</button>
+          <button type="button" class="meal-pill" data-meal="lunch">🍲 Обед</button>
+          <button type="button" class="meal-pill" data-meal="dinner">🥗 Ужин</button>
+          <button type="button" class="meal-pill" data-meal="snack">🥤 Перекус / Спортпит</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="calcGramsInput" id="calcWeightLabel">Вес порции (граммы)</label>
+        <input type="number" inputmode="decimal" min="1" max="5000" step="1" class="field-input gram-input" id="calcGramsInput" value="150">
+        <div class="quick-grams" id="quickGramsRow"></div>
+      </div>
+
+      <!-- Protein Liquid Mixer -->
+      <div class="mixer-box hidden" id="proteinMixerBlock">
+        <label class="field-label" for="mixerSelect">На чём мешаешь?</label>
+        <select class="field-select" id="mixerSelect">
+          <option value="water">💧 Вода (0 ккал)</option>
+          <option value="milk05">🥛 Молоко 0.5%</option>
+          <option value="milk15">🥛 Молоко 1.5%</option>
+          <option value="milk25">🥛 Молоко 2.5%</option>
+          <option value="milk32">🥛 Молоко 3.2%</option>
+          <option value="milk_lf">🥛 Безлактозное 1.5%</option>
+          <option value="milk_oat">🌾 Овсяное молоко</option>
+          <option value="milk_almond">🌰 Миндальное молоко</option>
+          <option value="kefir1">🥛 Кефир 1%</option>
+        </select>
+
+        <div class="mixer-ml-block hidden" id="mixerMlBlock">
+          <label class="field-label" for="mixerMlInput">Объём жидкости (мл)</label>
+          <input type="number" inputmode="numeric" min="50" max="1500" step="10" class="field-input" id="mixerMlInput" value="250">
+          <div class="quick-grams" id="mixerMlPresets">
+            <button type="button" class="gram-chip" data-ml="200">200 мл</button>
+            <button type="button" class="gram-chip" data-ml="250">250 мл</button>
+            <button type="button" class="gram-chip" data-ml="300">300 мл</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cooking Controls -->
+      <div id="cookingControlsBlock">
+        <div class="field">
+          <label class="field-label">Когда взвешивали?</label>
+          <div class="segment" id="weightModeSegment">
+            <button type="button" class="segment-btn" data-mode="raw">ДО готовки<br>(сырой/сухой)</button>
+            <button type="button" class="segment-btn active" data-mode="cooked">ПОСЛЕ готовки<br>(готовый)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="calcMethodSelect">Способ приготовления</label>
+          <select class="field-select" id="calcMethodSelect">
+            <option value="airfryer">🔥 Аэрогриль</option>
+            <option value="boil">💧 Варка</option>
+            <option value="steam">💨 На пару</option>
+            <option value="fry_no_oil">🍳 Жарка (без масла)</option>
+            <option value="fry">🍳 Жарка (с маслом)</option>
+            <option value="oven">♨️ Запекание</option>
+            <option value="raw">🥗 Без готовки</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Real-Time Preview -->
+      <div class="preview-box">
+        <div class="preview-top">
+          <span class="field-label" style="margin:0">Итого в порции:</span>
+          <span class="preview-kcal" id="prevKcal">0 ккал</span>
+        </div>
+        <div class="preview-macros">
+          <div class="preview-macro-card"><small>Белки</small><strong class="c-p" id="prevP">0 г</strong></div>
+          <div class="preview-macro-card"><small>Жиры</small><strong class="c-f" id="prevF">0 г</strong></div>
+          <div class="preview-macro-card"><small>Углеводы</small><strong class="c-c" id="prevC">0 г</strong></div>
+        </div>
+        <div class="formula-hint" id="prevHint"></div>
+      </div>
+
+      <button type="button" class="btn-primary" id="confirmAddBtn">Добавить в дневник</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: DAILY GOALS
+       ========================================================= -->
+  <div class="modal-backdrop" id="goalsModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="modal-cat">Настройки</div>
+          <h3 class="modal-title">Дневные цели КБЖУ</h3>
+        </div>
+        <button type="button" class="close-btn" data-close="goalsModal" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="goalKcalInput">Калории (ккал)</label>
+        <input type="number" inputmode="numeric" class="field-input" id="goalKcalInput">
+      </div>
+      <div class="grid-3 field">
+        <div>
+          <label class="field-label" for="goalPInput">Белки (г)</label>
+          <input type="number" inputmode="numeric" class="field-input" id="goalPInput">
+        </div>
+        <div>
+          <label class="field-label" for="goalFInput">Жиры (г)</label>
+          <input type="number" inputmode="numeric" class="field-input" id="goalFInput">
+        </div>
+        <div>
+          <label class="field-label" for="goalCInput">Углев. (г)</label>
+          <input type="number" inputmode="numeric" class="field-input" id="goalCInput">
+        </div>
+      </div>
+
+      <button type="button" class="btn-secondary" id="autoCalcGoalKcalBtn" style="width:100%; margin-bottom:10px;">
+        Посчитать ккал из БЖУ (4·Б + 9·Ж + 4·У)
+      </button>
+      <button type="button" class="btn-primary" id="saveGoalsBtn">Сохранить цели</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: CUSTOM FOOD (100g / PORTION CONVERTER)
+       ========================================================= -->
+  <div class="modal-backdrop" id="customFoodModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="modal-cat">База продуктов</div>
+          <h3 class="modal-title">Добавить свой продукт</h3>
+        </div>
+        <button type="button" class="close-btn" data-close="customFoodModal" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="cfName">Название</label>
+        <input type="text" class="field-input" id="cfName" placeholder="Например: Мой протеин или творожок">
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="cfType">Тип продукта</label>
+        <select class="field-select" id="cfType">
+          <option value="ready">Готовый продукт / Фрукт / Батончик</option>
+          <option value="protein">Протеин (с выбором скупа и молока)</option>
+          <option value="drink">Напиток / Молоко (в мл)</option>
+          <option value="meat">Мясо / Птица / Рыба (с готовкой)</option>
+          <option value="grain">Крупа / Бобовые (с варкой)</option>
+          <option value="pasta">Макароны (с варкой)</option>
+          <option value="veg">Овощи (с готовкой)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Как указано на этикетке?</label>
+        <div class="segment" id="cfModeSegment">
+          <button type="button" class="segment-btn active" data-cf-mode="100g">На 100 г</button>
+          <button type="button" class="segment-btn" data-cf-mode="portion">На порцию</button>
+        </div>
+      </div>
+
+      <div class="field hidden" id="cfPortionField">
+        <label class="field-label" for="cfPortionGrams">Вес 1 порции (г)</label>
+        <input type="number" inputmode="decimal" min="1" step="1" class="field-input" id="cfPortionGrams" value="30">
+      </div>
+
+      <div class="grid-3 field">
+        <div>
+          <label class="field-label" for="cfP" id="cfPLabel">Белки / 100г</label>
+          <input type="number" inputmode="decimal" step="0.1" class="field-input" id="cfP" placeholder="0">
+        </div>
+        <div>
+          <label class="field-label" for="cfF" id="cfFLabel">Жиры / 100г</label>
+          <input type="number" inputmode="decimal" step="0.1" class="field-input" id="cfF" placeholder="0">
+        </div>
+        <div>
+          <label class="field-label" for="cfC" id="cfCLabel">Углев. / 100г</label>
+          <input type="number" inputmode="decimal" step="0.1" class="field-input" id="cfC" placeholder="0">
+        </div>
+      </div>
+
+      <div class="preview-box" style="margin-bottom:14px;">
+        <div class="preview-top" style="margin-bottom:4px;">
+          <span class="field-label" style="margin:0">Сохранится на 100 г:</span>
+          <strong class="preview-kcal" style="font-size:18px" id="cfKcalPreview">0 ккал</strong>
+        </div>
+        <div class="formula-hint" id="cfMacros100Hint">Б: 0 г · Ж: 0 г · У: 0 г</div>
+      </div>
+
+      <button type="button" class="btn-primary" id="saveCustomFoodBtn">Сохранить в базу</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: BACKUP & RESTORE (FOR GOOGLE SITES / SANDBOX)
+       ========================================================= -->
+  <div class="modal-backdrop" id="backupModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="modal-cat">Перенос данных</div>
+          <h3 class="modal-title">💾 Бэкап и перенос</h3>
+        </div>
+        <button type="button" class="close-btn" data-close="backupModal" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="field">
+        <div class="segment" id="backupTabSegment">
+          <button type="button" class="segment-btn active" data-btab="export">Сохранить (Экспорт)</button>
+          <button type="button" class="segment-btn" data-btab="import">Восстановить (Импорт)</button>
+        </div>
+      </div>
+
+      <!-- EXPORT PANEL -->
+      <div id="backupExportPanel">
+        <div class="backup-note">
+          Скопируйте этот код в заметки на телефоне или скачайте файл <b>.json</b>. В нём сохранены ваши цели, дневник по всем дням, креатин и свои продукты.
+        </div>
+        <div class="field">
+          <label class="field-label" for="exportTextarea">Код резервной копии</label>
+          <textarea class="field-textarea" id="exportTextarea" readonly></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="copyBackupBtn">📋 Скопировать</button>
+          <button type="button" class="btn-secondary" id="downloadBackupBtn">⬇️ Скачать .json</button>
+        </div>
+      </div>
+
+      <!-- IMPORT PANEL -->
+      <div id="backupImportPanel" class="hidden">
+        <div class="backup-note">
+          Вставьте ранее скопированный код из заметок или выберите сохранённый файл <b>.json</b> — все цели и записи сразу восстановятся.
+        </div>
+        <div class="field">
+          <label class="field-label" for="importTextarea">Вставьте код сюда</label>
+          <textarea class="field-textarea" id="importTextarea" placeholder='{"v":2,"goals":...}'></textarea>
+        </div>
+        <button type="button" class="btn-primary" id="restoreBackupBtn">Восстановить данные</button>
+        <label class="file-label-btn">
+          📂 Загрузить файл .json
+          <input type="file" id="importFileInput" accept=".json,application/json,text/plain" class="hidden">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">Готово</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // =========================================================
+  // 1. SAFE LOCAL STORAGE + MEMORY FALLBACK DETECTION
+  // =========================================================
+  var memoryStore = {};
+  var storageAvailable = false;
+
+  (function checkStorage() {
+    try {
+      var testKey = '__fm_test__';
+      window.localStorage.setItem(testKey, '1');
+      window.localStorage.removeItem(testKey);
+      storageAvailable = true;
+    } catch (e) {
+      storageAvailable = false;
+    }
+  })();
+
+  var safeStorage = {
+    get: function (key, fallback) {
+      if (storageAvailable) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          if (raw !== null && raw !== undefined) return JSON.parse(raw);
+        } catch (e) {
+          storageAvailable = false;
+        }
+      }
+      return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
+    },
+    set: function (key, val) {
+      memoryStore[key] = val;
+      if (storageAvailable) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          storageAvailable = false;
+          updateStorageBadge();
+        }
+      }
+    }
+  };
+
+  function updateStorageBadge() {
+    var pill = document.getElementById('storageStatusPill');
+    var txt = document.getElementById('storageStatusText');
+    if (storageAvailable) {
+      pill.classList.remove('memory-only');
+      txt.textContent = 'Автономный режим · Локально';
+    } else {
+      pill.classList.add('memory-only');
+      txt.textContent = 'Память вкладки — используйте Бэкап';
+    }
+  }
+
+  // =========================================================
+  // 2. LIQUID MIXERS (per 100 ml)
+  // =========================================================
+  var MIXERS = {
+    water:       { name: 'Вода',              kcal: 0,  p: 0,   f: 0,   c: 0 },
+    milk05:      { name: 'Молоко 0.5%',       kcal: 35, p: 3.0, f: 0.5, c: 4.8 },
+    milk15:      { name: 'Молоко 1.5%',       kcal: 45, p: 3.0, f: 1.5, c: 4.8 },
+    milk25:      { name: 'Молоко 2.5%',       kcal: 54, p: 2.9, f: 2.5, c: 4.8 },
+    milk32:      { name: 'Молоко 3.2%',       kcal: 60, p: 2.9, f: 3.2, c: 4.7 },
+    milk_lf:     { name: 'Безлактозное 1.5%', kcal: 45, p: 3.0, f: 1.5, c: 4.8 },
+    milk_oat:    { name: 'Овсяное молоко',    kcal: 46, p: 1.0, f: 1.5, c: 7.0 },
+    milk_almond: { name: 'Миндальное молоко', kcal: 24, p: 0.6, f: 1.1, c: 3.0 },
+    kefir1:      { name: 'Кефир 1%',          kcal: 40, p: 3.0, f: 1.0, c: 4.0 }
+  };
+
+  // =========================================================
+  // 3. COMPLETE PRODUCT DATABASE (per 100g raw/dry)
+  // =========================================================
+  var DEFAULT_FOODS = [
+    // Спортпит и молоко
+    { id: 'sp1', name: 'BIYODE Egg Protein (Яичный)', cat: 'sport', type: 'protein', kcal: 367, p: 80.0, f: 1.7, c: 3.3, defaultGrams: 30, note: '1 скуп 30 г = 110 ккал, 24 г Б' },
+    { id: 'sp2', name: 'Сывороточный протеин (концентрат)', cat: 'sport', type: 'protein', kcal: 390, p: 78.0, f: 6.0, c: 6.0, defaultGrams: 30 },
+    { id: 'sp3', name: 'Изолят протеина (WPI)', cat: 'sport', type: 'protein', kcal: 372, p: 88.0, f: 1.2, c: 2.0, defaultGrams: 30 },
+    { id: 'sp4', name: 'Казеин', cat: 'sport', type: 'protein', kcal: 360, p: 78.0, f: 2.0, c: 7.0, defaultGrams: 30 },
+    { id: 'mlkw',  name: 'Вода питьевая', cat: 'sport', type: 'drink', kcal: 0, p: 0.0, f: 0.0, c: 0.0, defaultGrams: 250 },
+    { id: 'mlk05', name: 'Молоко 0.5%', cat: 'sport', type: 'drink', kcal: 35, p: 3.0, f: 0.5, c: 4.8, defaultGrams: 250 },
+    { id: 'mlk15', name: 'Молоко 1.5%', cat: 'sport', type: 'drink', kcal: 45, p: 3.0, f: 1.5, c: 4.8, defaultGrams: 250 },
+    { id: 'mlk25', name: 'Молоко 2.5%', cat: 'sport', type: 'drink', kcal: 54, p: 2.9, f: 2.5, c: 4.8, defaultGrams: 250 },
+    { id: 'mlk32', name: 'Молоко 3.2%', cat: 'sport', type: 'drink', kcal: 60, p: 2.9, f: 3.2, c: 4.7, defaultGrams: 250 },
+    { id: 'mlklf', name: 'Безлактозное молоко 1.5%', cat: 'sport', type: 'drink', kcal: 45, p: 3.0, f: 1.5, c: 4.8, defaultGrams: 250 },
+    { id: 'mlkal', name: 'Миндальное молоко', cat: 'sport', type: 'drink', kcal: 24, p: 0.6, f: 1.1, c: 3.0, defaultGrams: 250 },
+    { id: 'mlkoa', name: 'Овсяное молоко', cat: 'sport', type: 'drink', kcal: 46, p: 1.0, f: 1.5, c: 7.0, defaultGrams: 250 },
+    { id: 'mlkkf', name: 'Кефир 1%', cat: 'sport', type: 'drink', kcal: 40, p: 3.0, f: 1.0, c: 4.0, defaultGrams: 250 },
+
+    // Мясо, рыба, яйца, молочка
+    { id: 'p1',  name: 'Куриная грудка (филе)', cat: 'protein', type: 'meat', kcal: 113, p: 23.6, f: 1.9, c: 0.4, defaultGrams: 180 },
+    { id: 'p2',  name: 'Куриное бедро (без кожи)', cat: 'protein', type: 'meat', kcal: 144, p: 19.7, f: 7.0, c: 0.0, defaultGrams: 180 },
+    { id: 'p3',  name: 'Куриная голень', cat: 'protein', type: 'meat', kcal: 132, p: 20.1, f: 5.5, c: 0.0, defaultGrams: 180 },
+    { id: 'p4',  name: 'Филе индейки', cat: 'protein', type: 'meat', kcal: 115, p: 24.0, f: 1.5, c: 0.0, defaultGrams: 180 },
+    { id: 'p5',  name: 'Говядина постная', cat: 'protein', type: 'meat', kcal: 158, p: 22.2, f: 7.1, c: 0.0, defaultGrams: 160 },
+    { id: 'p6',  name: 'Лосось (сёмга)', cat: 'protein', type: 'meat', kcal: 208, p: 20.0, f: 13.4, c: 0.0, defaultGrams: 150 },
+    { id: 'p7',  name: 'Треска (филе)', cat: 'protein', type: 'meat', kcal: 78, p: 17.7, f: 0.7, c: 0.0, defaultGrams: 180 },
+    { id: 'p8',  name: 'Тунец (филе / в собств. соку)', cat: 'protein', type: 'meat', kcal: 101, p: 23.5, f: 0.8, c: 0.0, defaultGrams: 150 },
+    { id: 'p9',  name: 'Креветки очищенные', cat: 'protein', type: 'meat', kcal: 85, p: 18.9, f: 0.9, c: 0.0, defaultGrams: 150 },
+    { id: 'p10', name: 'Яйцо куриное', cat: 'protein', type: 'ready', kcal: 155, p: 12.6, f: 10.6, c: 1.1, defaultGrams: 110 },
+    { id: 'p11', name: 'Яичный белок', cat: 'protein', type: 'ready', kcal: 52, p: 10.9, f: 0.2, c: 0.7, defaultGrams: 100 },
+    { id: 'p12', name: 'Творог 0%', cat: 'protein', type: 'ready', kcal: 72, p: 16.5, f: 0.2, c: 1.3, defaultGrams: 180 },
+    { id: 'p13', name: 'Творог 5%', cat: 'protein', type: 'ready', kcal: 121, p: 17.2, f: 5.0, c: 1.8, defaultGrams: 180 },
+    { id: 'p14', name: 'Греческий йогурт 2%', cat: 'protein', type: 'ready', kcal: 66, p: 8.0, f: 2.0, c: 4.0, defaultGrams: 150 },
+
+    // Рис (все виды)
+    { id: 'r1', name: 'Рис Басмати', cat: 'rice', type: 'grain', kcal: 348, p: 7.5, f: 0.6, c: 78.0, defaultGrams: 180 },
+    { id: 'r2', name: 'Рис Жасмин', cat: 'rice', type: 'grain', kcal: 344, p: 7.2, f: 0.4, c: 78.0, defaultGrams: 180 },
+    { id: 'r3', name: 'Рис белый шлифованный', cat: 'rice', type: 'grain', kcal: 344, p: 6.7, f: 0.7, c: 78.9, defaultGrams: 180 },
+    { id: 'r4', name: 'Рис бурый (коричневый)', cat: 'rice', type: 'grain', kcal: 337, p: 7.4, f: 1.8, c: 72.9, defaultGrams: 180 },
+    { id: 'r5', name: 'Рис дикий (чёрный)', cat: 'rice', type: 'grain', kcal: 357, p: 14.7, f: 1.1, c: 74.9, defaultGrams: 180 },
+    { id: 'r6', name: 'Рис пропаренный', cat: 'rice', type: 'grain', kcal: 341, p: 7.4, f: 0.5, c: 76.8, defaultGrams: 180 },
+    { id: 'r7', name: 'Рис Арборио', cat: 'rice', type: 'grain', kcal: 350, p: 6.5, f: 0.5, c: 79.0, defaultGrams: 180 },
+
+    // Крупы и бобовые
+    { id: 'g1',  name: 'Гречка (ядрица)', cat: 'grains', type: 'grain', kcal: 313, p: 12.6, f: 3.3, c: 62.1, defaultGrams: 180 },
+    { id: 'g2',  name: 'Овсянка (геркулес)', cat: 'grains', type: 'grain', kcal: 352, p: 12.3, f: 6.1, c: 61.8, defaultGrams: 60 },
+    { id: 'g3',  name: 'Киноа', cat: 'grains', type: 'grain', kcal: 368, p: 14.1, f: 6.1, c: 64.2, defaultGrams: 180 },
+    { id: 'g4',  name: 'Булгур', cat: 'grains', type: 'grain', kcal: 342, p: 12.3, f: 1.3, c: 75.9, defaultGrams: 180 },
+    { id: 'g5',  name: 'Кускус', cat: 'grains', type: 'grain', kcal: 376, p: 12.8, f: 0.6, c: 77.4, defaultGrams: 180 },
+    { id: 'g6',  name: 'Перловка', cat: 'grains', type: 'grain', kcal: 320, p: 9.3, f: 1.1, c: 66.9, defaultGrams: 180 },
+    { id: 'g7',  name: 'Пшено', cat: 'grains', type: 'grain', kcal: 348, p: 11.5, f: 3.3, c: 69.3, defaultGrams: 180 },
+    { id: 'g8',  name: 'Кукурузная крупа', cat: 'grains', type: 'grain', kcal: 337, p: 8.3, f: 1.2, c: 71.0, defaultGrams: 180 },
+    { id: 'g9',  name: 'Ячневая крупа', cat: 'grains', type: 'grain', kcal: 313, p: 10.0, f: 1.3, c: 65.4, defaultGrams: 180 },
+    { id: 'g10', name: 'Пшеничная крупа', cat: 'grains', type: 'grain', kcal: 316, p: 11.5, f: 1.3, c: 62.0, defaultGrams: 180 },
+    { id: 'g11', name: 'Полба', cat: 'grains', type: 'grain', kcal: 338, p: 14.6, f: 2.4, c: 70.2, defaultGrams: 180 },
+    { id: 'g12', name: 'Манная крупа', cat: 'grains', type: 'grain', kcal: 333, p: 10.3, f: 1.0, c: 70.6, defaultGrams: 60 },
+    { id: 'g13', name: 'Чечевица красная', cat: 'grains', type: 'grain', kcal: 314, p: 24.0, f: 1.5, c: 53.0, defaultGrams: 180 },
+    { id: 'g14', name: 'Чечевица зелёная', cat: 'grains', type: 'grain', kcal: 295, p: 24.0, f: 1.5, c: 46.3, defaultGrams: 180 },
+    { id: 'g15', name: 'Нут', cat: 'grains', type: 'grain', kcal: 364, p: 19.3, f: 6.0, c: 60.7, defaultGrams: 160 },
+    { id: 'g16', name: 'Фасоль (белая/красная)', cat: 'grains', type: 'grain', kcal: 298, p: 21.0, f: 2.0, c: 47.0, defaultGrams: 160 },
+    { id: 'g17', name: 'Горох колотый', cat: 'grains', type: 'grain', kcal: 298, p: 20.5, f: 2.0, c: 49.5, defaultGrams: 180 },
+
+    // Макароны
+    { id: 'pa1', name: 'Макароны из твёрдых сортов', cat: 'pasta', type: 'pasta', kcal: 350, p: 12.5, f: 1.5, c: 71.0, defaultGrams: 180 },
+    { id: 'pa2', name: 'Макароны цельнозерновые', cat: 'pasta', type: 'pasta', kcal: 340, p: 13.5, f: 2.5, c: 65.0, defaultGrams: 180 },
+    { id: 'pa3', name: 'Рисовая лапша', cat: 'pasta', type: 'pasta', kcal: 364, p: 3.4, f: 0.6, c: 82.0, defaultGrams: 180 },
+    { id: 'pa4', name: 'Гречневая лапша (Соба)', cat: 'pasta', type: 'pasta', kcal: 336, p: 14.0, f: 1.0, c: 70.0, defaultGrams: 180 },
+
+    // Овощи
+    { id: 'v1',  name: 'Огурец свежий', cat: 'veg', type: 'ready', kcal: 15, p: 0.8, f: 0.1, c: 2.8, defaultGrams: 150 },
+    { id: 'v2',  name: 'Помидор', cat: 'veg', type: 'ready', kcal: 20, p: 1.1, f: 0.2, c: 3.7, defaultGrams: 150 },
+    { id: 'v3',  name: 'Брокколи', cat: 'veg', type: 'veg', kcal: 34, p: 2.8, f: 0.4, c: 6.6, defaultGrams: 150 },
+    { id: 'v4',  name: 'Цветная капуста', cat: 'veg', type: 'veg', kcal: 25, p: 1.9, f: 0.3, c: 5.0, defaultGrams: 150 },
+    { id: 'v5',  name: 'Кабачок', cat: 'veg', type: 'veg', kcal: 24, p: 0.6, f: 0.3, c: 4.6, defaultGrams: 150 },
+    { id: 'v6',  name: 'Баклажан', cat: 'veg', type: 'veg', kcal: 25, p: 1.0, f: 0.2, c: 5.9, defaultGrams: 150 },
+    { id: 'v7',  name: 'Болгарский перец', cat: 'veg', type: 'veg', kcal: 27, p: 1.3, f: 0.1, c: 5.3, defaultGrams: 120 },
+    { id: 'v8',  name: 'Морковь', cat: 'veg', type: 'veg', kcal: 41, p: 0.9, f: 0.2, c: 9.6, defaultGrams: 100 },
+    { id: 'v9',  name: 'Лук репчатый', cat: 'veg', type: 'veg', kcal: 41, p: 1.4, f: 0.2, c: 8.2, defaultGrams: 50 },
+    { id: 'v10', name: 'Картофель', cat: 'veg', type: 'veg', kcal: 77, p: 2.0, f: 0.4, c: 16.3, defaultGrams: 200 },
+    { id: 'v11', name: 'Батат', cat: 'veg', type: 'veg', kcal: 86, p: 1.6, f: 0.1, c: 20.1, defaultGrams: 200 },
+    { id: 'v12', name: 'Стручковая фасоль', cat: 'veg', type: 'veg', kcal: 31, p: 1.8, f: 0.1, c: 7.0, defaultGrams: 150 },
+    { id: 'v13', name: 'Шампиньоны', cat: 'veg', type: 'veg', kcal: 27, p: 4.3, f: 1.0, c: 0.1, defaultGrams: 150 },
+    { id: 'v14', name: 'Капуста белокочанная', cat: 'veg', type: 'veg', kcal: 28, p: 1.8, f: 0.1, c: 4.7, defaultGrams: 150 },
+    { id: 'v15', name: 'Авокадо', cat: 'veg', type: 'ready', kcal: 160, p: 2.0, f: 14.7, c: 8.5, defaultGrams: 80 },
+
+    // Фрукты и ягоды
+    { id: 'f1',  name: 'Банан', cat: 'fruit', type: 'ready', kcal: 89, p: 1.1, f: 0.3, c: 22.8, defaultGrams: 120 },
+    { id: 'f2',  name: 'Яблоко', cat: 'fruit', type: 'ready', kcal: 52, p: 0.3, f: 0.2, c: 13.8, defaultGrams: 160 },
+    { id: 'f3',  name: 'Груша', cat: 'fruit', type: 'ready', kcal: 57, p: 0.4, f: 0.1, c: 15.2, defaultGrams: 160 },
+    { id: 'f4',  name: 'Апельсин', cat: 'fruit', type: 'ready', kcal: 47, p: 0.9, f: 0.1, c: 11.8, defaultGrams: 180 },
+    { id: 'f5',  name: 'Киви', cat: 'fruit', type: 'ready', kcal: 61, p: 1.1, f: 0.5, c: 14.7, defaultGrams: 100 },
+    { id: 'f6',  name: 'Мандарин', cat: 'fruit', type: 'ready', kcal: 53, p: 0.8, f: 0.3, c: 13.3, defaultGrams: 120 },
+    { id: 'f7',  name: 'Виноград', cat: 'fruit', type: 'ready', kcal: 69, p: 0.7, f: 0.2, c: 18.1, defaultGrams: 120 },
+    { id: 'f8',  name: 'Клубника', cat: 'fruit', type: 'ready', kcal: 32, p: 0.7, f: 0.3, c: 7.7, defaultGrams: 150 },
+    { id: 'f9',  name: 'Голубика', cat: 'fruit', type: 'ready', kcal: 57, p: 0.7, f: 0.3, c: 14.5, defaultGrams: 100 },
+    { id: 'f10', name: 'Малина', cat: 'fruit', type: 'ready', kcal: 52, p: 1.2, f: 0.7, c: 11.9, defaultGrams: 100 },
+    { id: 'f11', name: 'Вишня', cat: 'fruit', type: 'ready', kcal: 50, p: 1.0, f: 0.3, c: 12.2, defaultGrams: 120 },
+    { id: 'f12', name: 'Персик', cat: 'fruit', type: 'ready', kcal: 39, p: 0.9, f: 0.3, c: 9.5, defaultGrams: 150 },
+    { id: 'f13', name: 'Арбуз', cat: 'fruit', type: 'ready', kcal: 30, p: 0.6, f: 0.2, c: 7.6, defaultGrams: 250 },
+    { id: 'f14', name: 'Манго', cat: 'fruit', type: 'ready', kcal: 60, p: 0.8, f: 0.4, c: 15.0, defaultGrams: 150 },
+
+    // Зелень
+    { id: 'gr1', name: 'Укроп', cat: 'greens', type: 'ready', kcal: 43, p: 3.5, f: 1.1, c: 7.0, defaultGrams: 20 },
+    { id: 'gr2', name: 'Петрушка', cat: 'greens', type: 'ready', kcal: 36, p: 3.0, f: 0.8, c: 6.3, defaultGrams: 20 },
+    { id: 'gr3', name: 'Кинза', cat: 'greens', type: 'ready', kcal: 23, p: 2.1, f: 0.5, c: 3.7, defaultGrams: 20 },
+    { id: 'gr4', name: 'Зелёный лук', cat: 'greens', type: 'ready', kcal: 32, p: 1.8, f: 0.2, c: 7.3, defaultGrams: 30 },
+    { id: 'gr5', name: 'Шпинат', cat: 'greens', type: 'ready', kcal: 23, p: 2.9, f: 0.4, c: 3.6, defaultGrams: 50 },
+    { id: 'gr6', name: 'Руккола', cat: 'greens', type: 'ready', kcal: 25, p: 2.6, f: 0.7, c: 3.7, defaultGrams: 40 },
+    { id: 'gr7', name: 'Салат Айсберг', cat: 'greens', type: 'ready', kcal: 14, p: 0.9, f: 0.1, c: 3.0, defaultGrams: 80 },
+    { id: 'gr8', name: 'Базилик', cat: 'greens', type: 'ready', kcal: 23, p: 3.2, f: 0.6, c: 2.7, defaultGrams: 15 }
+  ];
+
+  var CAT_LABELS = {
+    sport: 'Спортпит и молоко',
+    protein: 'Мясо, рыба, яйца',
+    rice: 'Рис',
+    grains: 'Крупы и бобовые',
+    pasta: 'Макароны',
+    veg: 'Овощи',
+    fruit: 'Фрукты и ягоды',
+    greens: 'Зелень',
+    custom: 'Мои продукты'
+  };
+
+  var MEAL_META = [
+    { id: 'breakfast', label: '🍳 Завтрак' },
+    { id: 'lunch',     label: '🍲 Обед' },
+    { id: 'dinner',    label: '🥗 Ужин' },
+    { id: 'snack',     label: '🥤 Перекус / Спортпит' }
+  ];
+
+  var METHOD_LABELS = {
+    airfryer: '🔥 Аэрогриль',
+    boil: '💧 Варка',
+    steam: '💨 На пару',
+    fry_no_oil: '🍳 Жарка без масла',
+    fry: '🍳 Жарка с маслом',
+    oven: '♨️ Запекание',
+    raw: '🥗 Без готовки'
+  };
+
+  var DAYS_SHORT = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+  var MONTHS_GEN = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+
+  // =========================================================
+  // 4. DATE & MATH HELPERS
+  // =========================================================
+  function toDateKey(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function parseDateKey(key) {
+    var p = key.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+
+  function addDays(key, delta) {
+    var d = parseDateKey(key);
+    d.setDate(d.getDate() + delta);
+    return toDateKey(d);
+  }
+
+  function formatFriendlyDate(key) {
+    var today = toDateKey(new Date());
+    if (key === today) return 'Сегодня';
+    if (key === addDays(today, -1)) return 'Вчера';
+    var d = parseDateKey(key);
+    return d.getDate() + ' ' + MONTHS_GEN[d.getMonth()] + ' (' + DAYS_SHORT[d.getDay()] + ')';
+  }
+
+  function round1(n) { return Math.round(n * 10) / 10; }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // =========================================================
+  // 5. APPLICATION STATE (DEFAULT: 1650 kcal, P 145, F 50, C 155)
+  // =========================================================
+  var todayKey = toDateKey(new Date());
+  var state = {
+    selectedDate: todayKey,
+    goals: safeStorage.get('fm_off_goals', { kcal: 1650, p: 145, f: 50, c: 155 }),
+    diaryByDate: safeStorage.get('fm_off_diary', {}),
+    creatineByDate: safeStorage.get('fm_off_creatine', {}),
+    defaultCreatineGrams: safeStorage.get('fm_off_cr_def', 5),
+    customFoods: safeStorage.get('fm_off_custom', []),
+    theme: safeStorage.get('fm_off_theme', 'light'),
+    activeCat: 'all',
+    searchQuery: '',
+    modalFood: null,
+    modalWeightMode: 'cooked',
+    modalMeal: 'lunch',
+    cfMode: '100g'
+  };
+
+  function getAllFoods() {
+    return state.customFoods.concat(DEFAULT_FOODS);
+  }
+
+  function saveAll() {
+    safeStorage.set('fm_off_goals', state.goals);
+    safeStorage.set('fm_off_diary', state.diaryByDate);
+    safeStorage.set('fm_off_creatine', state.creatineByDate);
+    safeStorage.set('fm_off_cr_def', state.defaultCreatineGrams);
+    safeStorage.set('fm_off_custom', state.customFoods);
+    safeStorage.set('fm_off_theme', state.theme);
+  }
+
+  // =========================================================
+  // 6. COOKING & MACRO CALCULATION ENGINE
+  // =========================================================
+  function getCookFactor(foodType, method) {
+    if (method === 'raw') return 1.0;
+    if (method === 'airfryer') {
+      if (foodType === 'meat') return 0.78;
+      if (foodType === 'veg') return 0.78;
+      return 1.0;
+    }
+    if (method === 'boil') {
+      if (foodType === 'grain') return 2.8;
+      if (foodType === 'pasta') return 2.2;
+      if (foodType === 'meat') return 0.82;
+      if (foodType === 'veg') return 0.90;
+      return 1.0;
+    }
+    if (method === 'steam') {
+      if (foodType === 'meat') return 0.85;
+      if (foodType === 'veg') return 0.90;
+      if (foodType === 'grain') return 2.6;
+      return 1.0;
+    }
+    if (method === 'fry_no_oil') {
+      if (foodType === 'meat') return 0.75;
+      if (foodType === 'veg') return 0.78;
+      return 1.0;
+    }
+    if (method === 'fry') {
+      if (foodType === 'meat') return 0.78;
+      if (foodType === 'veg') return 0.80;
+      return 1.0;
+    }
+    if (method === 'oven') {
+      if (foodType === 'meat') return 0.76;
+      if (foodType === 'veg') return 0.78;
+      return 1.0;
+    }
+    return 1.0;
+  }
+
+  function isCookable(food) {
+    return food.type === 'meat' || food.type === 'grain' || food.type === 'pasta' || food.type === 'veg';
+  }
+
+  function calcPortion(food, grams, weightMode, method, mixerId, mixerMl) {
+    var g = Math.max(0, Number(grams) || 0);
+    var kcal = 0, p = 0, f = 0, c = 0, hint = '';
+
+    if (food.type === 'protein') {
+      var k0 = (food.kcal * g) / 100;
+      var p0 = (food.p * g) / 100;
+      var f0 = (food.f * g) / 100;
+      var c0 = (food.c * g) / 100;
+      var mx = MIXERS[mixerId] || MIXERS.water;
+      var ml = mixerId === 'water' ? 0 : Math.max(0, Number(mixerMl) || 0);
+
+      kcal = Math.round(k0 + (mx.kcal * ml) / 100);
+      p = round1(p0 + (mx.p * ml) / 100);
+      f = round1(f0 + (mx.f * ml) / 100);
+      c = round1(c0 + (mx.c * ml) / 100);
+
+      hint = g + ' г порошка' + (ml > 0 ? ' + ' + ml + ' мл (' + mx.name + ')' : ' + вода (0 ккал)');
+      return { kcal: kcal, p: p, f: f, c: c, hint: hint, mixerName: ml > 0 ? mx.name + ' ' + ml + ' мл' : 'на воде' };
+    }
+
+    if (!isCookable(food) || method === 'raw') {
+      kcal = Math.round((food.kcal * g) / 100);
+      p = round1((food.p * g) / 100);
+      f = round1((food.f * g) / 100);
+      c = round1((food.c * g) / 100);
+      hint = g + (food.type === 'drink' ? ' мл' : ' г') + ' × база на 100 г';
+      return { kcal: kcal, p: p, f: f, c: c, hint: hint };
+    }
+
+    var factor = getCookFactor(food.type, method);
+    var rawEquiv = weightMode === 'cooked' ? (g / factor) : g;
+    var oilKcal = method === 'fry' ? (45 * rawEquiv) / 100 : 0;
+    var oilFat  = method === 'fry' ? (5.0 * rawEquiv) / 100 : 0;
+
+    kcal = Math.round((food.kcal * rawEquiv) / 100 + oilKcal);
+    p = round1((food.p * rawEquiv) / 100);
+    f = round1((food.f * rawEquiv) / 100 + oilFat);
+    c = round1((food.c * rawEquiv) / 100);
+
+    var rawRound = Math.round(rawEquiv);
+    if (weightMode === 'cooked') {
+      hint = g + ' г готового ÷ коэф. ' + factor + ' ≈ ' + rawRound + ' г сырого/сухого';
+    } else {
+      hint = g + ' г сырого/сухого (≈ ' + Math.round(g * factor) + ' г готового)';
+    }
+    if (method === 'fry') hint += ' + масло (~45 ккал, 5 г жира / 100 г)';
+    return { kcal: kcal, p: p, f: f, c: c, hint: hint };
+  }
+
+  // =========================================================
+  // 7. TOAST HELPER
+  // =========================================================
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  // =========================================================
+  // 8. RENDER FUNCTIONS
+  // =========================================================
+  function applyTheme() {
+    var dark = state.theme === 'dark';
+    document.documentElement.classList.toggle('dark', dark);
+    document.getElementById('themeToggleBtn').textContent = dark ? '☀️' : '🌙';
+  }
+
+  function getDayTotals(dateKey) {
+    var items = state.diaryByDate[dateKey] || [];
+    var t = { kcal: 0, p: 0, f: 0, c: 0, count: items.length };
+    for (var i = 0; i < items.length; i++) {
+      t.kcal += items[i].kcal;
+      t.p += items[i].p;
+      t.f += items[i].f;
+      t.c += items[i].c;
+    }
+    t.p = round1(t.p);
+    t.f = round1(t.f);
+    t.c = round1(t.c);
+    return t;
+  }
+
+  function renderDashboard() {
+    var key = state.selectedDate;
+    document.getElementById('dateLabel').textContent = formatFriendlyDate(key);
+    var isToday = key === todayKey;
+    document.getElementById('goTodayBtn').classList.toggle('visible', !isToday);
+    document.getElementById('nextDayBtn').disabled = isToday;
+
+    var totals = getDayTotals(key);
+    var g = state.goals;
+
+    document.getElementById('sumKcal').textContent = totals.kcal;
+    document.getElementById('goalKcalText').textContent = g.kcal;
+
+    var diff = g.kcal - totals.kcal;
+    var remLabel = document.getElementById('remLabel');
+    var remVal = document.getElementById('remVal');
+    if (diff >= 0) {
+      remLabel.textContent = 'Осталось';
+      remVal.textContent = diff + ' ккал';
+      remVal.classList.remove('over');
+    } else {
+      remLabel.textContent = 'Перебор';
+      remVal.textContent = '+' + Math.abs(diff) + ' ккал';
+      remVal.classList.add('over');
+    }
+
+    var kcalPct = g.kcal > 0 ? Math.min(100, (totals.kcal / g.kcal) * 100) : 0;
+    var kcalBar = document.getElementById('kcalBar');
+    kcalBar.style.width = kcalPct + '%';
+    kcalBar.classList.toggle('over', totals.kcal > g.kcal);
+
+    document.getElementById('sumP').textContent = totals.p;
+    document.getElementById('goalPText').textContent = g.p;
+    document.getElementById('pBar').style.width = (g.p > 0 ? Math.min(100, (totals.p / g.p) * 100) : 0) + '%';
+
+    document.getElementById('sumF').textContent = totals.f;
+    document.getElementById('goalFText').textContent = g.f;
+    document.getElementById('fBar').style.width = (g.f > 0 ? Math.min(100, (totals.f / g.f) * 100) : 0) + '%';
+
+    document.getElementById('sumC').textContent = totals.c;
+    document.getElementById('goalCText').textContent = g.c;
+    document.getElementById('cBar').style.width = (g.c > 0 ? Math.min(100, (totals.c / g.c) * 100) : 0) + '%';
+  }
+
+  function renderCreatine() {
+    var key = state.selectedDate;
+    var entry = state.creatineByDate[key] || { taken: false, grams: state.defaultCreatineGrams };
+
+    var toggleBtn = document.getElementById('creatineToggleBtn');
+    var toggleText = document.getElementById('creatineToggleText');
+    var checkBox = document.getElementById('creatineCheckBox');
+    var input = document.getElementById('creatineGramsInput');
+
+    toggleBtn.classList.toggle('taken', !!entry.taken);
+    toggleText.textContent = entry.taken
+      ? 'Принято (' + entry.grams + ' г)'
+      : (key === todayKey ? 'Принял сегодня' : 'Отметить приём');
+    checkBox.textContent = entry.taken ? '✓' : '';
+    input.value = entry.grams;
+
+    var presetBtns = document.querySelectorAll('#creatinePresets .preset-pill');
+    for (var i = 0; i < presetBtns.length; i++) {
+      presetBtns[i].classList.toggle('active', Number(presetBtns[i].getAttribute('data-cr')) === Number(entry.grams));
+    }
+
+    var stripHtml = '';
+    for (var d = 6; d >= 0; d--) {
+      var dk = addDays(todayKey, -d);
+      var dt = parseDateKey(dk);
+      var rec = state.creatineByDate[dk];
+      var taken = !!(rec && rec.taken);
+      var sel = dk === key;
+      stripHtml +=
+        '<button type="button" class="cr-day' + (taken ? ' taken' : '') + (sel ? ' selected' : '') + '" data-cr-day="' + dk + '">' +
+          '<span class="cr-day-name">' + DAYS_SHORT[dt.getDay()] + '</span>' +
+          '<span class="cr-day-icon">' + (taken ? '✓' : '·') + '</span>' +
+          '<span class="cr-day-grams">' + (taken ? rec.grams + 'г' : '—') + '</span>' +
+        '</button>';
+    }
+    document.getElementById('creatineStrip').innerHTML = stripHtml;
+  }
+
+  function renderWeeklyChart() {
+    var days = [];
+    var maxVal = Math.max(state.goals.kcal, 500);
+    var sumK = 0, sumP = 0, activeDays = 0, onTarget = 0;
+
+    for (var i = 6; i >= 0; i--) {
+      var dk = addDays(todayKey, -i);
+      var tot = getDayTotals(dk);
+      if (tot.kcal > maxVal) maxVal = tot.kcal;
+      if (tot.kcal > 0) {
+        sumK += tot.kcal;
+        sumP += tot.p;
+        activeDays++;
+        if (tot.kcal <= state.goals.kcal * 1.05 && tot.kcal >= state.goals.kcal * 0.85) {
+          onTarget++;
+        }
+      }
+      var dt = parseDateKey(dk);
+      days.push({
+        key: dk,
+        label: i === 0 ? 'Сег' : DAYS_SHORT[dt.getDay()],
+        kcal: tot.kcal
+      });
+    }
+
+    var scaleMax = maxVal * 1.12;
+    var goalPct = Math.min(96, Math.max(4, (state.goals.kcal / scaleMax) * 100));
+
+    var html = '<div class="chart-goal-line" style="bottom: calc(28px + ' + goalPct.toFixed(1) + '% * 0.7);"><span class="chart-goal-tag">Цель ' + state.goals.kcal + '</span></div>';
+    for (var j = 0; j < days.length; j++) {
+      var item = days[j];
+      var hPct = item.kcal > 0 ? Math.max(4, Math.min(100, (item.kcal / scaleMax) * 100)) : 2;
+      var cls = 'chart-col';
+      if (item.kcal > 0) cls += ' has-data';
+      if (item.kcal > state.goals.kcal) cls += ' over-goal';
+      if (item.key === state.selectedDate) cls += ' selected';
+
+      html +=
+        '<button type="button" class="' + cls + '" data-chart-day="' + item.key + '">' +
+          '<span class="chart-val-top">' + (item.kcal > 0 ? item.kcal : '') + '</span>' +
+          '<div class="chart-bar-wrap"><div class="chart-bar" style="height:' + hPct.toFixed(1) + '%"></div></div>' +
+          '<span class="chart-day-lbl">' + item.label + '</span>' +
+        '</button>';
+    }
+
+    document.getElementById('weeklyChart').innerHTML = html;
+    document.getElementById('statAvgKcal').textContent = activeDays ? Math.round(sumK / activeDays) : 0;
+    document.getElementById('statAvgP').textContent = (activeDays ? round1(sumP / activeDays) : 0) + ' г';
+    document.getElementById('statOnTarget').textContent = onTarget + ' / 7';
+  }
+
+  function renderDiary() {
+    var items = state.diaryByDate[state.selectedDate] || [];
+    document.getElementById('diaryCountLabel').textContent = items.length + ' ' + (items.length === 1 ? 'запись' : (items.length >= 2 && items.length <= 4 ? 'записи' : 'записей'));
+
+    var container = document.getElementById('diaryGroups');
+    if (items.length === 0) {
+      container.innerHTML = '<div class="diary-empty">За этот день записей пока нет.<br>Выберите продукт из базы ниже.</div>';
+      return;
+    }
+
+    var html = '';
+    for (var m = 0; m < MEAL_META.length; m++) {
+      var meal = MEAL_META[m];
+      var mealItems = [];
+      var mealKcal = 0;
+      for (var i = 0; i < items.length; i++) {
+        if ((items[i].meal || 'lunch') === meal.id) {
+          mealItems.push(items[i]);
+          mealKcal += items[i].kcal;
+        }
+      }
+      if (mealItems.length === 0) continue;
+
+      html += '<div class="meal-group">';
+      html += '<div class="meal-group-head"><span class="meal-group-title">' + meal.label + '</span><span class="meal-group-sub">' + mealKcal + ' ккал</span></div>';
+
+      for (var k = 0; k < mealItems.length; k++) {
+        var it = mealItems[k];
+        html +=
+          '<div class="diary-item">' +
+            '<div class="diary-info">' +
+              '<div class="diary-name">' + escapeHtml(it.name) + '</div>' +
+              '<div class="diary-badges">' +
+                '<span class="badge">' + it.grams + (it.unit || ' г') + '</span>' +
+                (it.extraBadge ? '<span class="badge badge-accent">' + escapeHtml(it.extraBadge) + '</span>' : '') +
+              '</div>' +
+              '<div class="diary-macros">Б: ' + it.p + ' г · Ж: ' + it.f + ' г · У: ' + it.c + ' г</div>' +
+            '</div>' +
+            '<div class="diary-right">' +
+              '<div class="diary-kcal">' + it.kcal + '<small>ккал</small></div>' +
+              '<button type="button" class="delete-btn" data-del-id="' + it.entryId + '" aria-label="Удалить">×</button>' +
+            '</div>' +
+          '</div>';
+      }
+      html += '</div>';
+    }
+    container.innerHTML = html;
+  }
+
+  function renderFoodList() {
+    var q = state.searchQuery.trim().toLowerCase();
+    var all = getAllFoods();
+    var filtered = [];
+
+    for (var i = 0; i < all.length; i++) {
+      var f = all[i];
+      var catOk = state.activeCat === 'all' || f.cat === state.activeCat;
+      var qOk = !q || f.name.toLowerCase().indexOf(q) !== -1;
+      if (catOk && qOk) filtered.push(f);
+    }
+
+    var list = document.getElementById('foodList');
+    if (filtered.length === 0) {
+      list.innerHTML = '<div class="diary-empty">Ничего не найдено. Попробуйте другой запрос или добавьте свой продукт.</div>';
+      return;
+    }
+
+    var html = '';
+    for (var j = 0; j < filtered.length; j++) {
+      var item = filtered[j];
+      html +=
+        '<button type="button" class="food-row" data-food-id="' + item.id + '">' +
+          '<div>' +
+            '<div class="food-name">' + escapeHtml(item.name) + '</div>' +
+            '<div class="food-meta">' +
+              '<span class="c-p">Б ' + item.p + '</span>' +
+              '<span class="c-f">Ж ' + item.f + '</span>' +
+              '<span class="c-c">У ' + item.c + '</span>' +
+              (item.note ? '<span>· ' + escapeHtml(item.note) + '</span>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="food-right">' +
+            '<div class="food-kcal">' + item.kcal + '<span>ккал/100' + (item.type === 'drink' ? 'мл' : 'г') + '</span></div>' +
+            '<div class="plus-circle">+</div>' +
+          '</div>' +
+        '</button>';
+    }
+    list.innerHTML = html;
+  }
+
+  // =========================================================
+  // 9. MODALS & BACKUP LOGIC
+  // =========================================================
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function openCalcModal(food) {
+    state.modalFood = food;
+    document.getElementById('calcCatLabel').textContent = CAT_LABELS[food.cat] || 'Продукт';
+    document.getElementById('calcFoodTitle').textContent = food.name;
+
+    var gramsInput = document.getElementById('calcGramsInput');
+    gramsInput.value = food.defaultGrams || 150;
+
+    state.modalMeal = (food.cat === 'sport') ? 'snack' : 'lunch';
+    updateMealPillsUI();
+
+    var quickRow = document.getElementById('quickGramsRow');
+    var mixerBlock = document.getElementById('proteinMixerBlock');
+    var cookBlock = document.getElementById('cookingControlsBlock');
+    var weightLabel = document.getElementById('calcWeightLabel');
+
+    if (food.type === 'protein') {
+      weightLabel.textContent = 'Вес порошка (граммы)';
+      quickRow.innerHTML =
+        '<button type="button" class="gram-chip" data-qgram="30">1 скуп (30 г)</button>' +
+        '<button type="button" class="gram-chip" data-qgram="45">1.5 скупа (45 г)</button>' +
+        '<button type="button" class="gram-chip" data-qgram="60">2 скупа (60 г)</button>';
+      mixerBlock.classList.remove('hidden');
+      cookBlock.classList.add('hidden');
+      document.getElementById('mixerSelect').value = 'water';
+      document.getElementById('mixerMlBlock').classList.add('hidden');
+      document.getElementById('mixerMlInput').value = 250;
+    } else if (food.type === 'drink') {
+      weightLabel.textContent = 'Объём (мл)';
+      quickRow.innerHTML =
+        '<button type="button" class="gram-chip" data-qgram="200">200 мл</button>' +
+        '<button type="button" class="gram-chip" data-qgram="250">250 мл</button>' +
+        '<button type="button" class="gram-chip" data-qgram="300">300 мл</button>';
+      mixerBlock.classList.add('hidden');
+      cookBlock.classList.add('hidden');
+    } else if (isCookable(food)) {
+      weightLabel.textContent = 'Вес порции (граммы)';
+      quickRow.innerHTML =
+        '<button type="button" class="gram-chip" data-qgram="100">100 г</button>' +
+        '<button type="button" class="gram-chip" data-qgram="150">150 г</button>' +
+        '<button type="button" class="gram-chip" data-qgram="200">200 г</button>' +
+        '<button type="button" class="gram-chip" data-qgram="250">250 г</button>';
+      mixerBlock.classList.add('hidden');
+      cookBlock.classList.remove('hidden');
+
+      var methodSel = document.getElementById('calcMethodSelect');
+      methodSel.value = (food.type === 'meat' || food.type === 'veg') ? 'airfryer' : 'boil';
+      state.modalWeightMode = 'cooked';
+      updateWeightSegmentUI();
+    } else {
+      weightLabel.textContent = 'Вес порции (граммы)';
+      quickRow.innerHTML =
+        '<button type="button" class="gram-chip" data-qgram="50">50 г</button>' +
+        '<button type="button" class="gram-chip" data-qgram="100">100 г</button>' +
+        '<button type="button" class="gram-chip" data-qgram="150">150 г</button>' +
+        '<button type="button" class="gram-chip" data-qgram="200">200 г</button>';
+      mixerBlock.classList.add('hidden');
+      cookBlock.classList.add('hidden');
+    }
+
+    updateCalcPreview();
+    openModal('calcModal');
+
+    // Focus weight input for instant entry
+    setTimeout(function () {
+      try { gramsInput.focus(); gramsInput.select(); } catch (e) {}
+    }, 60);
+  }
+
+  function updateMealPillsUI() {
+    var btns = document.querySelectorAll('#mealPills .meal-pill');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-meal') === state.modalMeal);
+    }
+  }
+
+  function updateWeightSegmentUI() {
+    var btns = document.querySelectorAll('#weightModeSegment .segment-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-mode') === state.modalWeightMode);
+    }
+  }
+
+  function updateCalcPreview() {
+    if (!state.modalFood) return;
+    var grams = Number(document.getElementById('calcGramsInput').value) || 0;
+    var method = document.getElementById('calcMethodSelect').value;
+    var mixerId = document.getElementById('mixerSelect').value;
+    var mixerMl = Number(document.getElementById('mixerMlInput').value) || 0;
+
+    var res = calcPortion(state.modalFood, grams, state.modalWeightMode, method, mixerId, mixerMl);
+    document.getElementById('prevKcal').textContent = res.kcal + ' ккал';
+    document.getElementById('prevP').textContent = res.p + ' г';
+    document.getElementById('prevF').textContent = res.f + ' г';
+    document.getElementById('prevC').textContent = res.c + ' г';
+    document.getElementById('prevHint').textContent = res.hint;
+  }
+
+  function updateCustomFoodPreview() {
+    var p = Math.max(0, Number(document.getElementById('cfP').value) || 0);
+    var f = Math.max(0, Number(document.getElementById('cfF').value) || 0);
+    var c = Math.max(0, Number(document.getElementById('cfC').value) || 0);
+    var mult = 1;
+    if (state.cfMode === 'portion') {
+      var pg = Math.max(1, Number(document.getElementById('cfPortionGrams').value) || 30);
+      mult = 100 / pg;
+    }
+    var p100 = round1(p * mult);
+    var f100 = round1(f * mult);
+    var c100 = round1(c * mult);
+    var k100 = Math.round(p100 * 4 + f100 * 9 + c100 * 4);
+    document.getElementById('cfKcalPreview').textContent = k100 + ' ккал';
+    document.getElementById('cfMacros100Hint').textContent = 'Б: ' + p100 + ' г · Ж: ' + f100 + ' г · У: ' + c100 + ' г';
+  }
+
+  // Backup Export & Import Helpers
+  function buildBackupString() {
+    return JSON.stringify({
+      v: 2,
+      goals: state.goals,
+      diaryByDate: state.diaryByDate,
+      creatineByDate: state.creatineByDate,
+      defaultCreatineGrams: state.defaultCreatineGrams,
+      customFoods: state.customFoods,
+      theme: state.theme
+    });
+  }
+
+  function restoreFromJsonString(rawText) {
+    try {
+      var data = JSON.parse(String(rawText || '').trim());
+      if (!data || typeof data !== 'object' || !data.goals) {
+        showToast('Ошибка: неверный формат кода');
+        return false;
+      }
+      state.goals = {
+        kcal: Number(data.goals.kcal) || 1650,
+        p: Number(data.goals.p) || 145,
+        f: Number(data.goals.f) || 50,
+        c: Number(data.goals.c) || 155
+      };
+      if (data.diaryByDate && typeof data.diaryByDate === 'object') state.diaryByDate = data.diaryByDate;
+      if (data.creatineByDate && typeof data.creatineByDate === 'object') state.creatineByDate = data.creatineByDate;
+      if (typeof data.defaultCreatineGrams === 'number') state.defaultCreatineGrams = data.defaultCreatineGrams;
+      if (Array.isArray(data.customFoods)) state.customFoods = data.customFoods;
+      if (data.theme === 'dark' || data.theme === 'light') state.theme = data.theme;
+
+      saveAll();
+      renderAll();
+      closeModal('backupModal');
+      showToast('Данные успешно восстановлены!');
+      return true;
+    } catch (e) {
+      showToast('Ошибка: проверьте, что код скопирован полностью');
+      return false;
+    }
+  }
+
+  // =========================================================
+  // 10. EVENT LISTENERS
+  // =========================================================
+  document.getElementById('themeToggleBtn').addEventListener('click', function () {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+    saveAll();
+  });
+
+  document.getElementById('prevDayBtn').addEventListener('click', function () {
+    state.selectedDate = addDays(state.selectedDate, -1);
+    renderAll();
+  });
+
+  document.getElementById('nextDayBtn').addEventListener('click', function () {
+    if (state.selectedDate < todayKey) {
+      state.selectedDate = addDays(state.selectedDate, 1);
+      renderAll();
+    }
+  });
+
+  document.getElementById('goTodayBtn').addEventListener('click', function () {
+    state.selectedDate = todayKey;
+    renderAll();
+  });
+
+  // Backup modal
+  document.getElementById('openBackupBtn').addEventListener('click', function () {
+    document.getElementById('exportTextarea').value = buildBackupString();
+    document.getElementById('importTextarea').value = '';
+    setBackupTab('export');
+    openModal('backupModal');
+  });
+
+  function setBackupTab(tab) {
+    var btns = document.querySelectorAll('#backupTabSegment .segment-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-btab') === tab);
+    }
+    document.getElementById('backupExportPanel').classList.toggle('hidden', tab !== 'export');
+    document.getElementById('backupImportPanel').classList.toggle('hidden', tab !== 'import');
+  }
+
+  document.getElementById('backupTabSegment').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-btab]');
+    if (!btn) return;
+    setBackupTab(btn.getAttribute('data-btab'));
+  });
+
+  document.getElementById('copyBackupBtn').addEventListener('click', function () {
+    var ta = document.getElementById('exportTextarea');
+    ta.focus();
+    ta.select();
+    try {
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      if (ok) {
+        showToast('Код скопирован! Сохраните его в заметки');
+        return;
+      }
+    } catch (e) {}
+    showToast('Выделите текст выше и скопируйте вручную');
+  });
+
+  document.getElementById('downloadBackupBtn').addEventListener('click', function () {
+    try {
+      var blob = new Blob([buildBackupString()], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'fitmacro-backup-' + todayKey + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      showToast('Файл бэкапа скачивается');
+    } catch (e) {
+      showToast('Не удалось скачать — используйте «Скопировать»');
+    }
+  });
+
+  document.getElementById('restoreBackupBtn').addEventListener('click', function () {
+    restoreFromJsonString(document.getElementById('importTextarea').value);
+  });
+
+  document.getElementById('importFileInput').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      restoreFromJsonString(ev.target.result);
+    };
+    reader.onerror = function () {
+      showToast('Не удалось прочитать файл');
+    };
+    reader.readAsText(file);
+    this.value = '';
+  });
+
+  // Creatine events
+  document.getElementById('creatineToggleBtn').addEventListener('click', function () {
+    var key = state.selectedDate;
+    var cur = state.creatineByDate[key] || { taken: false, grams: state.defaultCreatineGrams };
+    var grams = Math.max(1, Number(document.getElementById('creatineGramsInput').value) || state.defaultCreatineGrams);
+    state.creatineByDate[key] = { taken: !cur.taken, grams: grams };
+    state.defaultCreatineGrams = grams;
+    saveAll();
+    renderCreatine();
+    showToast(state.creatineByDate[key].taken ? 'Креатин отмечен (' + grams + ' г)' : 'Отметка снята');
+  });
+
+  document.getElementById('creatineGramsInput').addEventListener('input', function () {
+    var val = Math.max(1, Number(this.value) || 5);
+    state.defaultCreatineGrams = val;
+    if (state.creatineByDate[state.selectedDate]) {
+      state.creatineByDate[state.selectedDate].grams = val;
+    }
+    saveAll();
+    renderCreatine();
+  });
+
+  document.getElementById('creatinePresets').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-cr]');
+    if (!btn) return;
+    var val = Number(btn.getAttribute('data-cr'));
+    state.defaultCreatineGrams = val;
+    var key = state.selectedDate;
+    var cur = state.creatineByDate[key] || { taken: false, grams: val };
+    state.creatineByDate[key] = { taken: cur.taken, grams: val };
+    saveAll();
+    renderCreatine();
+  });
+
+  document.getElementById('creatineStrip').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-cr-day]');
+    if (!btn) return;
+    state.selectedDate = btn.getAttribute('data-cr-day');
+    renderAll();
+  });
+
+  // Chart click
+  document.getElementById('weeklyChart').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-chart-day]');
+    if (!btn) return;
+    state.selectedDate = btn.getAttribute('data-chart-day');
+    renderAll();
+  });
+
+  // Jump to catalog
+  document.getElementById('jumpToCatalogBtn').addEventListener('click', function () {
+    document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Diary delete
+  document.getElementById('diaryGroups').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-del-id]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-del-id');
+    var list = state.diaryByDate[state.selectedDate] || [];
+    state.diaryByDate[state.selectedDate] = list.filter(function (x) { return x.entryId !== id; });
+    saveAll();
+    renderAll();
+    showToast('Запись удалена');
+  });
+
+  // Search & categories
+  var searchInput = document.getElementById('searchInput');
+  var clearSearchBtn = document.getElementById('clearSearchBtn');
+  searchInput.addEventListener('input', function () {
+    state.searchQuery = this.value;
+    clearSearchBtn.classList.toggle('visible', this.value.length > 0);
+    renderFoodList();
+  });
+
+  clearSearchBtn.addEventListener('click', function () {
+    searchInput.value = '';
+    state.searchQuery = '';
+    clearSearchBtn.classList.remove('visible');
+    renderFoodList();
+  });
+
+  document.getElementById('categoryChips').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-cat]');
+    if (!btn) return;
+    state.activeCat = btn.getAttribute('data-cat');
+    var all = document.querySelectorAll('#categoryChips .chip');
+    for (var i = 0; i < all.length; i++) all[i].classList.toggle('active', all[i] === btn);
+    renderFoodList();
+  });
+
+  document.getElementById('foodList').addEventListener('click', function (e) {
+    var row = e.target.closest('[data-food-id]');
+    if (!row) return;
+    var id = row.getAttribute('data-food-id');
+    var all = getAllFoods();
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].id === id) {
+        openCalcModal(all[i]);
+        break;
+      }
+    }
+  });
+
+  // Calc modal events
+  document.getElementById('mealPills').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-meal]');
+    if (!btn) return;
+    state.modalMeal = btn.getAttribute('data-meal');
+    updateMealPillsUI();
+  });
+
+  document.getElementById('quickGramsRow').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-qgram]');
+    if (!btn) return;
+    document.getElementById('calcGramsInput').value = btn.getAttribute('data-qgram');
+    updateCalcPreview();
+  });
+
+  document.getElementById('calcGramsInput').addEventListener('input', updateCalcPreview);
+  document.getElementById('calcMethodSelect').addEventListener('change', updateCalcPreview);
+
+  document.getElementById('mixerSelect').addEventListener('change', function () {
+    document.getElementById('mixerMlBlock').classList.toggle('hidden', this.value === 'water');
+    updateCalcPreview();
+  });
+
+  document.getElementById('mixerMlInput').addEventListener('input', updateCalcPreview);
+  document.getElementById('mixerMlPresets').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-ml]');
+    if (!btn) return;
+    document.getElementById('mixerMlInput').value = btn.getAttribute('data-ml');
+    updateCalcPreview();
+  });
+
+  document.getElementById('weightModeSegment').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-mode]');
+    if (!btn) return;
+    state.modalWeightMode = btn.getAttribute('data-mode');
+    updateWeightSegmentUI();
+    updateCalcPreview();
+  });
+
+  document.getElementById('confirmAddBtn').addEventListener('click', function () {
+    if (!state.modalFood) return;
+    var grams = Math.max(1, Number(document.getElementById('calcGramsInput').value) || 0);
+    var method = document.getElementById('calcMethodSelect').value;
+    var mixerId = document.getElementById('mixerSelect').value;
+    var mixerMl = Number(document.getElementById('mixerMlInput').value) || 0;
+
+    var res = calcPortion(state.modalFood, grams, state.modalWeightMode, method, mixerId, mixerMl);
+    var badge = '';
+    if (state.modalFood.type === 'protein') {
+      badge = res.mixerName;
+    } else if (isCookable(state.modalFood)) {
+      badge = (METHOD_LABELS[method] || '') + ' · ' + (state.modalWeightMode === 'cooked' ? 'после' : 'до');
+    }
+
+    var entry = {
+      entryId: 'e_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      name: state.modalFood.name,
+      grams: grams,
+      unit: state.modalFood.type === 'drink' ? ' мл' : ' г',
+      meal: state.modalMeal,
+      extraBadge: badge,
+      kcal: res.kcal,
+      p: res.p,
+      f: res.f,
+      c: res.c
+    };
+
+    if (!state.diaryByDate[state.selectedDate]) state.diaryByDate[state.selectedDate] = [];
+    state.diaryByDate[state.selectedDate].push(entry);
+    saveAll();
+    renderAll();
+    closeModal('calcModal');
+    showToast('Добавлено: ' + entry.kcal + ' ккал');
+  });
+
+  // Goals modal
+  document.getElementById('openGoalsBtn').addEventListener('click', function () {
+    document.getElementById('goalKcalInput').value = state.goals.kcal;
+    document.getElementById('goalPInput').value = state.goals.p;
+    document.getElementById('goalFInput').value = state.goals.f;
+    document.getElementById('goalCInput').value = state.goals.c;
+    openModal('goalsModal');
+  });
+
+  document.getElementById('autoCalcGoalKcalBtn').addEventListener('click', function () {
+    var p = Number(document.getElementById('goalPInput').value) || 0;
+    var f = Number(document.getElementById('goalFInput').value) || 0;
+    var c = Number(document.getElementById('goalCInput').value) || 0;
+    document.getElementById('goalKcalInput').value = Math.round(p * 4 + f * 9 + c * 4);
+  });
+
+  document.getElementById('saveGoalsBtn').addEventListener('click', function () {
+    state.goals = {
+      kcal: Math.max(500, Number(document.getElementById('goalKcalInput').value) || 1650),
+      p: Math.max(10, Number(document.getElementById('goalPInput').value) || 145),
+      f: Math.max(10, Number(document.getElementById('goalFInput').value) || 50),
+      c: Math.max(10, Number(document.getElementById('goalCInput').value) || 155)
+    };
+    saveAll();
+    renderAll();
+    closeModal('goalsModal');
+    showToast('Цели сохранены');
+  });
+
+  // Custom food modal
+  document.getElementById('openCustomFoodBtn').addEventListener('click', function () {
+    document.getElementById('cfName').value = '';
+    document.getElementById('cfP').value = '';
+    document.getElementById('cfF').value = '';
+    document.getElementById('cfC').value = '';
+    state.cfMode = '100g';
+    document.getElementById('cfPortionField').classList.add('hidden');
+    var btns = document.querySelectorAll('#cfModeSegment .segment-btn');
+    btns[0].classList.add('active');
+    btns[1].classList.remove('active');
+    document.getElementById('cfPLabel').textContent = 'Белки / 100г';
+    document.getElementById('cfFLabel').textContent = 'Жиры / 100г';
+    document.getElementById('cfCLabel').textContent = 'Углев. / 100г';
+    updateCustomFoodPreview();
+    openModal('customFoodModal');
+  });
+
+  document.getElementById('cfModeSegment').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-cf-mode]');
+    if (!btn) return;
+    state.cfMode = btn.getAttribute('data-cf-mode');
+    var btns = document.querySelectorAll('#cfModeSegment .segment-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i] === btn);
+    var isPortion = state.cfMode === 'portion';
+    document.getElementById('cfPortionField').classList.toggle('hidden', !isPortion);
+    document.getElementById('cfPLabel').textContent = isPortion ? 'Белки / порц.' : 'Белки / 100г';
+    document.getElementById('cfFLabel').textContent = isPortion ? 'Жиры / порц.' : 'Жиры / 100г';
+    document.getElementById('cfCLabel').textContent = isPortion ? 'Углев. / порц.' : 'Углев. / 100г';
+    updateCustomFoodPreview();
+  });
+
+  ['cfP', 'cfF', 'cfC', 'cfPortionGrams'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', updateCustomFoodPreview);
+  });
+
+  document.getElementById('saveCustomFoodBtn').addEventListener('click', function () {
+    var name = document.getElementById('cfName').value.trim();
+    if (!name) { showToast('Введите название продукта'); return; }
+    var p = Math.max(0, Number(document.getElementById('cfP').value) || 0);
+    var f = Math.max(0, Number(document.getElementById('cfF').value) || 0);
+    var c = Math.max(0, Number(document.getElementById('cfC').value) || 0);
+    var mult = 1;
+    var defG = 100;
+    if (state.cfMode === 'portion') {
+      defG = Math.max(1, Number(document.getElementById('cfPortionGrams').value) || 30);
+      mult = 100 / defG;
+    }
+    var p100 = round1(p * mult);
+    var f100 = round1(f * mult);
+    var c100 = round1(c * mult);
+    var k100 = Math.round(p100 * 4 + f100 * 9 + c100 * 4);
+
+    state.customFoods.unshift({
+      id: 'cf_' + Date.now(),
+      name: name,
+      cat: 'custom',
+      type: document.getElementById('cfType').value,
+      kcal: k100,
+      p: p100,
+      f: f100,
+      c: c100,
+      defaultGrams: defG
+    });
+    saveAll();
+    renderFoodList();
+    closeModal('customFoodModal');
+    showToast('Продукт добавлен в «Мои»');
+  });
+
+  // Close modals
+  document.addEventListener('click', function (e) {
+    var closeBtn = e.target.closest('[data-close]');
+    if (closeBtn) {
+      closeModal(closeBtn.getAttribute('data-close'));
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
+      e.target.classList.remove('open');
+    }
+  });
+
+  function renderAll() {
+    updateStorageBadge();
+    applyTheme();
+    renderDashboard();
+    renderCreatine();
+    renderWeeklyChart();
+    renderDiary();
+    renderFoodList();
+  }
+
+  // IMMEDIATE SYNCHRONOUS START
+  renderAll();
+})();
+</script>
+</body>
+</html>
